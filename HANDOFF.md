@@ -64,11 +64,10 @@ Copy the template below for your entry.
 
 ### AI tool use (for presentation)
 - Tool(s) used: Claude
-- What it was good at: scoping a reasonable 5-hour-sized chunk instead of
-  overbuilding, writing the Struct-based AST + interp + full test suite
-  quickly, catching the Ruby truthiness gotcha above
-- What it was bad at: n/a yet, still early in the project
-- How much interaction did it take to get something working: one main pass,
-  a couple small follow-ups
+- What it was good at: translating/ teaching about me about Ruby, writing the test suite
+  , catching the Ruby truthiness gotcha above
+- What it was bad at: n/a
+- How much interaction did it take to get something working: lots of
+  small follow-ups
 
 ---
