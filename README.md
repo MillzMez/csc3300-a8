@@ -9,11 +9,14 @@ in our randomly-assigned host language, 5 hours per person.
 - [teammate]
 
 ## Assigned language
-TBD — fill in once we know it.
+Ruby
 
 Each person: when you're done with your time, write an entry in `HANDOFF.md`
 so we have real notes on who did what, for the "how much did you implement"
 part of the presentation.
 
 ## Running it
-Fill in once there's actually a project set up (how to run tests, etc).
+```
+ruby test_interp.rb
+```
+(uses minitest, which ships with Ruby, no extra install needed)
