@@ -4,7 +4,7 @@ Re-implementing as much of Assignment 4 (AST + interp, basically) as we can,
 in our randomly-assigned host language, 5 hours per person.
 
 ## Team
-- Millz (eemeza)
+- Emilio Meza(MillzMez)
 - [teammate]
 - [teammate]
 
