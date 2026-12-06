@@ -3,12 +3,11 @@
 # Skipping the parser entirely (the handout explicitly says most hosts
 # languages don't have anything like s-expressions and suggests doing
 # this, or skipping it altogether) -- ASTs below are just built
-# directly as Ruby objects. No LamC/AppC (functions/closures) yet --
-# that's a big enough chunk on its own that it makes sense to leave it
-# for the next person. Primitive math/comparison ops are modeled with
+# directly as Ruby objects. No LamC/AppC (functions/closures) yet 
+# Primitive math/comparison ops are modeled with
 # BinopC for now as a stand-in, since without AppC there's no way to
 # "call" + the way DRMG normally does (as a value looked up in env and
-# applied) -- whoever adds LamC/AppC will probably want to fold this
+# applied) -- if can add LamC/AppC will probably want to fold this
 # into that instead of keeping it as its own node. Noted in HANDOFF.md.
 
 # AST node types -- plain Ruby Structs. Struct instances automatically
