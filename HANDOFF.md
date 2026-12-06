@@ -27,7 +27,7 @@ Copy the template below for your entry.
 
 ---
 
-## Millz — 12/6/2026, ~5 hours
+## Emilio Meza — 12/6/2026, ~5 hours
 
 ### Implemented
 - AST node types as plain Ruby Structs: NumC (number), StrC (string), IdC
@@ -65,7 +65,7 @@ Copy the template below for your entry.
 ### AI tool use (for presentation)
 - Tool(s) used: Claude
 - What it was good at: translating/ teaching about me about Ruby, writing the test suite
-  , catching the Ruby truthiness gotcha above
+  , catching the Ruby truthiness gotcha above, organizing/ giving me structure
 - What it was bad at: n/a
 - How much interaction did it take to get something working: lots of
   small follow-ups
