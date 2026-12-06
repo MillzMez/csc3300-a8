@@ -1,0 +1,19 @@
+﻿# generic placeholder -- tighten this once we know the language
+.DS_Store
+*.log
+
+# node
+node_modules/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# java/jvm
+*.class
+target/
+
+# common editor/IDE junk
+.vscode/
+.idea/
