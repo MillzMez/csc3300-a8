@@ -5,7 +5,7 @@ in our randomly-assigned host language, 5 hours per person.
 
 ## Team
 - Emilio Meza(MillzMez)
-- [teammate]
+- James Oden(James7911)
 - [teammate]
 
 ## Assigned language
