@@ -70,4 +70,33 @@ Copy the template below for your entry.
 - How much interaction did it take to get something working: lots of
   small follow-ups
 
+## James Oden — 12/7/2026, ~5 hours
+
+### Implemented
+-I added LamC and AppC cases for the interpreter with closure handeling in the AppC case and a case for LocalC. 
+-I also created a function of prim operators to use and created an interp_prim function to interp
++, -, *, /, <=, also adding PrimV and `prim_env.
+-I also went through updating all the  interpreters to return NumV, BoolV, and StrV values rather than just 5, true, "hi"
+-last I added tests for functions, closures, strlen, local, and primitive application.
+
+
+### Not implemented / known gaps
+-I haven't added a few DRMG primitives yet, like substring, equal?, and error
+-Could add more tests for things like nested functions, closures, and local bindings
+-Primitive operations don't have type checking yet, so invalid inputs can cause errors
+
+### Notes for the team
+-LocalC is handled directly in Ruby instead of being desugared into a lambda and function application like Racket
+-BinopC handles direct math comparisons but you can do the same thing using PrimV in AppC. 
+-The Prim ops I have implemented dont check types right now so we might get errors from invalid inputs
+
+### AI tool use (for presentation)
+- Tool(s) used: Claude
+- What it was good at: It did a good job explaining ruby and closures in ruby to me as well as debug and help with tests.
+- What it was bad at: It sometimes suggested bigger fixes than necessary when I asked it to help debug trying to change everything rather than just the 1 line that gave the error.
+- How much interaction did it take to get something working: lots of small follow ups. 
+
+---
+
+
 ---
