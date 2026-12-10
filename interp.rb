@@ -43,7 +43,10 @@ def prim_env
     :* => PrimV.new(:*),
     :/ => PrimV.new(:/),
     :<= => PrimV.new(:<=),
-    :strlen => PrimV.new(:strlen)
+    :strlen => PrimV.new(:strlen),
+    :substring => PrimV.new(:substring),
+    :equal? => PrimV.new(:equal?),
+    :error => PrimV.new(:error)
   }
 end
 
@@ -51,19 +54,58 @@ end
 def interp_prim(op, args)
   case op
   when :+
+    raise "DRMG + expected 2 arguments" unless args.length == 2
+    raise "DRMG + expected a number" unless args[0].is_a?(NumV)
+    raise "DRMG + expected a number" unless args[1].is_a?(NumV)
     NumV.new(args[0].n + args[1].n)
   when :-
+    raise "DRMG - expected 2 arguments" unless args.length == 2
+    raise "DRMG - expected a number" unless args[0].is_a?(NumV)
+    raise "DRMG - expected a number" unless args[1].is_a?(NumV)
     NumV.new(args[0].n - args[1].n)
   when :*
+    raise "DRMG * expected 2 arguments" unless args.length == 2
+    raise "DRMG * expected a number" unless args[0].is_a?(NumV)
+    raise "DRMG * expected a number" unless args[1].is_a?(NumV)
     NumV.new(args[0].n * args[1].n)
   when :/
+    raise "DRMG / expected 2 arguments" unless args.length == 2
+    raise "DRMG / expected a number" unless args[0].is_a?(NumV)
+    raise "DRMG / expected a number" unless args[1].is_a?(NumV)
     raise "DRMG division by zero" if args[1].n == 0
     NumV.new(args[0].n / args[1].n)
   when :<=
+    raise "DRMG <= expected 2 arguments" unless args.length == 2
+    raise "DRMG <= expected a number" unless args[0].is_a?(NumV)
+    raise "DRMG <= expected a number" unless args[1].is_a?(NumV)
     BoolV.new(args[0].n <= args[1].n)
   when :strlen
+    raise "DRMG strlen expected 1 argument" unless args.length == 1
     raise "DRMG strlen expected a string" unless args[0].is_a?(StrV)
     NumV.new(args[0].s.length)
+  when :substring
+    raise "DRMG substring expected 3 arguments" unless args.length == 3
+    raise "DRMG substring expected a string" unless args[0].is_a?(StrV)
+    raise "DRMG substring expected numeric indexes" unless args[1].is_a?(NumV) && args[2].is_a?(NumV)
+    raise "DRMG substring indexes cannot be negative" if args[1].n < 0 || args[2].n < 0
+    raise "DRMG substring start index cannot be greater than end index" if args[1].n > args[2].n
+    raise "DRMG substring index is outside the string" if args[2].n > args[0].s.length
+    StrV.new(args[0].s[args[1].n...args[2].n]) #returns substr from start to end index
+  when :equal?
+    raise "DRMG equal? expected 2 arguments" unless args.length == 2
+    if args[0].is_a?(NumV) && args[1].is_a?(NumV)
+      BoolV.new(args[0].n == args[1].n)
+    elsif args[0].is_a?(StrV) && args[1].is_a?(StrV)
+      BoolV.new(args[0].s == args[1].s)
+    elsif args[0].is_a?(BoolV) && args[1].is_a?(BoolV)
+      BoolV.new(args[0].b == args[1].b)
+    else
+      BoolV.new(false)
+    end
+  when :error
+    raise "DRMG error expected 1 argument" unless args.length == 1
+    raise "DRMG error expected a string" unless args[0].is_a?(StrV)
+    raise "DRMG error: #{args[0].s}"
   else
     raise "DRMG unknown primitive operation: #{op}"
   end
@@ -114,6 +156,7 @@ def interp(expr, env)
     end
   
   in LocalC(names:, values:, body:)
+    raise "DRMG local expected the same number of names and values" unless names.length == values.length
     new_env = env.dup #copy current env
 
     values.each_with_index do |value, i| 

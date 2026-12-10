@@ -131,4 +131,197 @@ class InterpTest < Minitest::Test
     assert_equal NumV.new(7), interp(expr, prim_env)
   end
 
+    def test_equal_numbers_true
+    expr = AppC.new(IdC.new(:equal?), [NumC.new(5), NumC.new(5)])
+    assert_equal BoolV.new(true), interp(expr, prim_env)
+  end
+
+  def test_equal_numbers_false
+    expr = AppC.new(IdC.new(:equal?), [NumC.new(5), NumC.new(8)])
+    assert_equal BoolV.new(false), interp(expr, prim_env)
+  end
+
+  def test_equal_strings_true
+    expr = AppC.new(IdC.new(:equal?), [StrC.new("hi"), StrC.new("hi")])
+    assert_equal BoolV.new(true), interp(expr, prim_env)
+  end
+
+  def test_equal_different_types_false
+    expr = AppC.new(IdC.new(:equal?), [NumC.new(5), StrC.new("5")])
+    assert_equal BoolV.new(false), interp(expr, prim_env)
+  end
+
+  def test_substring
+    expr = AppC.new(
+      IdC.new(:substring),
+      [StrC.new("hello"), NumC.new(1), NumC.new(4)]
+    )
+    assert_equal StrV.new("ell"), interp(expr, prim_env)
+  end
+
+  def test_substring_invalid_index
+    expr = AppC.new(
+      IdC.new(:substring),
+      [StrC.new("hello"), NumC.new(1), NumC.new(8)]
+    )
+    assert_raises(RuntimeError) { interp(expr, prim_env) }
+  end
+
+  def test_substring_not_string
+    expr = AppC.new(
+      IdC.new(:substring),
+      [NumC.new(5), NumC.new(0), NumC.new(1)]
+    )
+    assert_raises(RuntimeError) { interp(expr, prim_env) }
+  end
+
+  def test_error_raises_message
+    expr = AppC.new(IdC.new(:error), [StrC.new("something went wrong")])
+
+    error = assert_raises(RuntimeError) { interp(expr, prim_env) }
+
+    assert_match "something went wrong", error.message
+  end
+
+  def test_error_requires_string
+    expr = AppC.new(IdC.new(:error), [NumC.new(5)])
+    assert_raises(RuntimeError) { interp(expr, prim_env) }
+  end
+
+  def test_plus_wrong_type
+    expr = AppC.new(IdC.new(:+), [StrC.new("hello"), NumC.new(2)])
+    assert_raises(RuntimeError) { interp(expr, prim_env) }
+  end
+
+  def test_minus_wrong_type
+    expr = AppC.new(IdC.new(:-), [NumC.new(5), StrC.new("hello")])
+    assert_raises(RuntimeError) { interp(expr, prim_env) }
+  end
+
+  def test_times_wrong_type
+    expr = AppC.new(IdC.new(:*), [StrC.new("hello"), NumC.new(2)])
+    assert_raises(RuntimeError) { interp(expr, prim_env) }
+  end
+
+  def test_divide_wrong_type
+    expr = AppC.new(IdC.new(:/), [NumC.new(10), StrC.new("two")])
+    assert_raises(RuntimeError) { interp(expr, prim_env) }
+  end
+
+  def test_leq_wrong_type
+    expr = AppC.new(IdC.new(:<=), [StrC.new("a"), NumC.new(2)])
+    assert_raises(RuntimeError) { interp(expr, prim_env) }
+  end
+
+  def test_closure_uses_outer_environment
+    expr = AppC.new(
+      LamC.new(
+        [:x],
+        AppC.new(
+          LamC.new([:y], BinopC.new(:+, IdC.new(:x), IdC.new(:y))),
+          [NumC.new(5)]
+        )
+      ),
+      [NumC.new(10)]
+    )
+
+    assert_equal NumV.new(15), interp(expr, {})
+  end
+
+  def test_local_binding_shadows_outer_variable
+    expr = LocalC.new([:x], [NumC.new(2)], IdC.new(:x))
+
+    assert_equal NumV.new(2), interp(expr, { x: NumV.new(9) })
+    assert_equal NumV.new(9), interp(IdC.new(:x), { x: NumV.new(9) })
+  end
+
+  def test_function_call_with_too_few_arguments
+    expr = AppC.new(LamC.new([:x, :y], IdC.new(:x)), [NumC.new(1)])
+
+    assert_raises(RuntimeError) { interp(expr, {}) }
+  end
+
+  def test_function_call_with_too_many_arguments
+    expr = AppC.new(
+      LamC.new([:x], IdC.new(:x)),
+      [NumC.new(1), NumC.new(2)]
+    )
+
+    assert_raises(RuntimeError) { interp(expr, {}) }
+  end
+
+  def test_local_requires_matching_names_and_values
+    expr = LocalC.new([:x, :y], [NumC.new(1)], IdC.new(:x))
+
+    assert_raises(RuntimeError) { interp(expr, {}) }
+  end
+
+  def test_numeric_primitives_reject_wrong_argument_counts
+    [:+, :-, :*, :/, :<=].each do |operation|
+      no_args = AppC.new(IdC.new(operation), [])
+      one_arg = AppC.new(IdC.new(operation), [NumC.new(1)])
+
+      assert_raises(RuntimeError) { interp(no_args, prim_env) }
+      assert_raises(RuntimeError) { interp(one_arg, prim_env) }
+    end
+  end
+
+  def test_strlen_rejects_wrong_argument_counts
+    no_args = AppC.new(IdC.new(:strlen), [])
+    two_args = AppC.new(IdC.new(:strlen), [StrC.new("a"), StrC.new("b")])
+
+    assert_raises(RuntimeError) { interp(no_args, prim_env) }
+    assert_raises(RuntimeError) { interp(two_args, prim_env) }
+  end
+
+  def test_equal_rejects_wrong_argument_counts
+    no_args = AppC.new(IdC.new(:equal?), [])
+    one_arg = AppC.new(IdC.new(:equal?), [NumC.new(1)])
+
+    assert_raises(RuntimeError) { interp(no_args, prim_env) }
+    assert_raises(RuntimeError) { interp(one_arg, prim_env) }
+  end
+
+  def test_substring_rejects_invalid_indexes_and_types
+    negative_index = AppC.new(
+      IdC.new(:substring),
+      [StrC.new("hello"), NumC.new(-1), NumC.new(2)]
+    )
+    reversed_indexes = AppC.new(
+      IdC.new(:substring),
+      [StrC.new("hello"), NumC.new(4), NumC.new(2)]
+    )
+    string_index = AppC.new(
+      IdC.new(:substring),
+      [StrC.new("hello"), StrC.new("one"), NumC.new(2)]
+    )
+
+    assert_raises(RuntimeError) { interp(negative_index, prim_env) }
+    assert_raises(RuntimeError) { interp(reversed_indexes, prim_env) }
+    assert_raises(RuntimeError) { interp(string_index, prim_env) }
+  end
+
+  def test_substring_rejects_wrong_argument_counts
+    too_few = AppC.new(IdC.new(:substring), [StrC.new("hello"), NumC.new(1)])
+    too_many = AppC.new(
+      IdC.new(:substring),
+      [StrC.new("hello"), NumC.new(1), NumC.new(2), NumC.new(3)]
+    )
+
+    assert_raises(RuntimeError) { interp(too_few, prim_env) }
+    assert_raises(RuntimeError) { interp(too_many, prim_env) }
+  end
+
+  def test_error_rejects_wrong_argument_counts
+    no_args = AppC.new(IdC.new(:error), [])
+    two_args = AppC.new(
+      IdC.new(:error),
+      [StrC.new("first"), StrC.new("second")]
+    )
+
+    assert_raises(RuntimeError) { interp(no_args, prim_env) }
+    assert_raises(RuntimeError) { interp(two_args, prim_env) }
+  end
+
 end
+
