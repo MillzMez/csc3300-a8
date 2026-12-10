@@ -131,7 +131,7 @@ class InterpTest < Minitest::Test
     assert_equal NumV.new(7), interp(expr, prim_env)
   end
 
-    def test_equal_numbers_true
+  def test_equal_numbers_true
     expr = AppC.new(IdC.new(:equal?), [NumC.new(5), NumC.new(5)])
     assert_equal BoolV.new(true), interp(expr, prim_env)
   end
@@ -324,4 +324,3 @@ class InterpTest < Minitest::Test
   end
 
 end
-

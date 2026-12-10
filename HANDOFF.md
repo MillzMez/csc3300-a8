@@ -8,10 +8,12 @@ Copy the template below for your entry.
 
 ---
 
-## [Name] — [date], ~X hours
+## Gary Chiu — 12/9/2026, ~5 hours
 
 ### Implemented
--
+-substring, equal?, error
+-Added primitive type/argument validation to functions that did not have it yet.
+-Added closure, local-shadowing, function-arity, local-arity, and primitive-error tests.
 
 ### Not implemented / known gaps
 -
@@ -20,10 +22,10 @@ Copy the template below for your entry.
 -
 
 ### AI tool use (for presentation)
-- Tool(s) used:
-- What it was good at:
+- Tool(s) used: ChatGPT
+- What it was good at: Finding test cases.
 - What it was bad at:
-- How much interaction did it take to get something working:
+- How much interaction did it take to get something working: One response, or two if it misunderstood.
 
 ---
 
